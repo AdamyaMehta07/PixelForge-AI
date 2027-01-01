@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #790b13;
+  --color-ivory: #fff0dc;
+
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-base: 1.125rem;
+  --text-display: clamp(2.75rem, 7vw, 6rem);
+  --text-display--line-height: 1.05;
+}
+
+body {
+  background: var(--color-burgundy);
+  color: var(--color-ivory);
+}
