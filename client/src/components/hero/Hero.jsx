@@ -1,0 +1,47 @@
+"use client";
+
+import { useRef } from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
+const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
+
+gsap.registerPlugin(useGSAP);
+
+export default function Hero() {
+  const root = useRef(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".reveal", { y: 40, opacity: 0, stagger: 0.15, duration: 0.8 });
+      });
+    },
+    { scope: root }
+  );
+
+  return (
+    <section ref={root} className="relative h-svh w-full overflow-hidden">
+      <div className="absolute inset-0">
+        <HeroScene />
+      </div>
+
+      <div className="pointer-events-none relative grid h-full grid-cols-12 content-end gap-4 px-6 pb-16">
+        <div className="col-span-12 md:col-span-6 md:col-start-2">
+          <h1 className="reveal text-display font-bold">Words in. Images out.</h1>
+          <p className="reveal mt-4">Prompt likho, PixelForge image bana dega.</p>
+          <div className="reveal mt-6">
+            <Link
+              href="/register"
+              className="pointer-events-auto inline-block rounded-full bg-ivory px-8 py-3 font-semibold text-burgundy transition hover:-translate-y-1 active:scale-95"
+            >
+              Get started
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
