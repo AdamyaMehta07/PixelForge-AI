@@ -10,7 +10,7 @@ const cards = [
   { position: [2.8, 0.7, -1], rotation: [0, -0.4, 0.1] },
 ];
 
-function Scene({ reduced }) {
+function Scene({ reduced, progress }) {
   const { viewport } = useThree();
   const scale = Math.min(1, viewport.width / 8);
 
@@ -18,6 +18,7 @@ function Scene({ reduced }) {
     if (reduced) return;
     camera.position.x += (pointer.x * 0.6 - camera.position.x) * 0.05;
     camera.position.y += (pointer.y * 0.3 - camera.position.y) * 0.05;
+    camera.position.z += (7 - progress.current * 3 - camera.position.z) * 0.08;
     camera.lookAt(0, 0, 0);
   });
 
@@ -45,7 +46,7 @@ function Scene({ reduced }) {
   );
 }
 
-export default function HeroScene() {
+export default function HeroScene({ progress }) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobile = window.matchMedia("(max-width: 768px)").matches;
 
@@ -54,7 +55,7 @@ export default function HeroScene() {
       <color attach="background" args={["#790b13"]} />
       <ambientLight intensity={1.2} />
       <directionalLight position={[3, 4, 5]} intensity={2.5} />
-      <Scene reduced={reduced} />
+      <Scene reduced={reduced} progress={progress} />
       {!mobile && (
         <EffectComposer>
           <DepthOfField target={[0, 0, 0]} worldFocusRange={3} bokehScale={3} />

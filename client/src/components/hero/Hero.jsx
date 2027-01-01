@@ -4,19 +4,31 @@ import { useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Hero() {
   const root = useRef(null);
+  const progress = useRef(0);
 
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".reveal", { y: 40, opacity: 0, stagger: 0.15, duration: 0.8 });
+
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top top",
+          end: "+=1200",
+          pin: true,
+          onUpdate: (self) => {
+            progress.current = self.progress;
+          },
+        });
       });
     },
     { scope: root }
@@ -25,7 +37,7 @@ export default function Hero() {
   return (
     <section ref={root} className="relative h-svh w-full overflow-hidden">
       <div className="absolute inset-0">
-        <HeroScene />
+        <HeroScene progress={progress} />
       </div>
 
       <div className="pointer-events-none relative grid h-full grid-cols-12 content-end gap-4 px-6 pb-16">
