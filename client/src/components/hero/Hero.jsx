@@ -35,7 +35,7 @@ export default function Hero() {
 
   return (
     <section ref={root} className="relative h-svh w-full overflow-hidden">
-      <svg viewBox="0 0 1000 170" className="reveal absolute inset-x-6 top-20 w-[calc(100%-3rem)]" aria-hidden="true">
+      <svg viewBox="0 0 1000 170" className="reveal absolute inset-x-6 top-24 w-[calc(100%-3rem)]" aria-hidden="true">
         <text x="0" y="145" textLength="1000" lengthAdjust="spacingAndGlyphs" fontSize="170" fontWeight="800" fill="currentColor">
           PIXELFORGE
         </text>
@@ -47,7 +47,10 @@ export default function Hero() {
 
       <nav className="absolute inset-x-0 top-0 flex items-center justify-between px-6 py-5">
         <span className="font-bold">PixelForge AI</span>
-        <Link href="/login" className="text-sm underline-offset-4 hover:underline">Log in</Link>
+        <div className="flex items-center gap-4 text-sm">
+          <Link href="/login" className="underline-offset-4 hover:underline">Log in</Link>
+          <Link href="/register" className="rounded-full px-5 py-2 font-semibold transition active:scale-95">Sign up</Link>
+        </div>
       </nav>
 
       <div className="pointer-events-none relative grid h-full grid-cols-12 content-end gap-4 px-6 pb-12">
@@ -55,7 +58,7 @@ export default function Hero() {
           <h1 className="reveal text-display font-bold">Words in. Images out.</h1>
           <p className="reveal mt-4 max-w-md">Describe your idea and PixelForge turns it into an image.</p>
           <div className="reveal mt-6">
-            <Link href="/register" className="pointer-events-auto inline-block rounded-full bg-ivory px-8 py-3 font-semibold text-burgundy transition hover:-translate-y-1 active:scale-95">
+            <Link href="/register" className="pointer-events-auto inline-block rounded-full px-8 py-3 font-semibold transition hover:-translate-y-1 active:scale-95">
               Get started
             </Link>
           </div>
