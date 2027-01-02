@@ -4,6 +4,7 @@
   --color-burgundy: #790b13;
   --color-ivory: #efd9b4;
   --color-royal: #b3122e;
+  --color-rosegold: #b76e79;
 
   --text-*: initial;
   --text-sm: 0.875rem;
@@ -17,22 +18,19 @@ body {
   color: var(--color-ivory);
 }
 
-/* buttons */
 a.rounded-full {
   background: var(--color-royal);
   color: var(--color-ivory);
-  border: 1px solid var(--color-ivory);
+  border: 1px solid var(--color-rosegold);
 }
 
-/* selected prompt */
 button[aria-pressed="true"] {
   background: var(--color-royal);
   color: var(--color-ivory);
 }
 
-/* Generate card */
 .card:nth-child(3) {
   background: var(--color-royal);
-  border-color: var(--color-royal);
+  border-color: var(--color-rosegold);
   color: var(--color-ivory);
 }
