@@ -8,10 +8,51 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const steps = [
-  { title: "Prompt", text: "Write your idea in plain words." },
-  { title: "Enhance", text: "AI adds detail to your prompt." },
-  { title: "Generate", text: "The model creates your image." },
-  { title: "Save", text: "Find it later in your history." },
+  {
+    title: "Prompt",
+    text: "Write your idea in plain words.",
+    visual: (
+      <p className="w-full rounded-xl border border-burgundy p-4 text-sm">
+        A lighthouse at sunset<span className="animate-pulse">|</span>
+      </p>
+    ),
+  },
+  {
+    title: "Enhance",
+    text: "AI adds detail to your prompt.",
+    visual: (
+      <div className="flex flex-wrap justify-center gap-2">
+        {["golden hour", "wide angle", "soft mist", "high detail", "cinematic"].map((tag) => (
+          <span key={tag} className="rounded-full bg-burgundy px-3 py-1 text-sm text-ivory">
+            {tag}
+          </span>
+        ))}
+      </div>
+    ),
+  },
+  {
+    title: "Generate",
+    text: "The model creates your image.",
+    visual: (
+      <svg viewBox="0 0 200 150" className="w-full rounded-xl bg-burgundy text-ivory" fill="currentColor" aria-hidden="true">
+        <circle cx="140" cy="55" r="24" />
+        <path d="M0 150 L60 80 L105 125 L140 100 L200 150Z" opacity="0.6" />
+        <path d="M45 150 L52 55 H68 L75 150Z" />
+        <rect x="50" y="42" width="20" height="13" />
+      </svg>
+    ),
+  },
+  {
+    title: "Save",
+    text: "Find it later in your history.",
+    visual: (
+      <div className="grid w-full grid-cols-3 gap-2" aria-hidden="true">
+        {[1, 0.7, 0.45, 0.6, 1, 0.8].map((shade, i) => (
+          <span key={i} className="aspect-square rounded-lg bg-burgundy" style={{ opacity: shade }} />
+        ))}
+      </div>
+    ),
+  },
 ];
 
 export default function ExplodedView() {
@@ -19,44 +60,43 @@ export default function ExplodedView() {
 
   useGSAP(
     () => {
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: root.current, start: "top top", end: "+=900", pin: true, scrub: 0.5 },
+      gsap.matchMedia().add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".card", {
+          x: (i, el) => el.parentElement.offsetWidth / 2 - (el.offsetLeft + el.offsetWidth / 2),
+          y: (i) => i * -12,
+          rotation: (i) => (i - 1.5) * 7,
+          ease: "power2.inOut",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "+=800",
+            pin: true,
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
         });
-        tl.to(".layer", { z: (i) => i * 100, ease: "none" });
-        tl.from(".step", { opacity: 0.2, x: -30, stagger: 0.15 }, 0);
       });
     },
     { scope: root }
   );
 
   return (
-    <section ref={root} className="grid h-svh grid-cols-12 content-center gap-4 overflow-hidden bg-ivory px-6 text-burgundy">
-      <div className="col-span-12 md:col-span-6">
-        <h2 className="text-display font-bold">How it works</h2>
-        <ol className="mt-6">
-          {steps.map((step, i) => (
-            <li key={step.title} className="step mt-3 border-t border-burgundy pt-3">
-              <p className="font-bold">{i + 1}. {step.title}</p>
-              <p className="text-sm">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section ref={root} className="flex min-h-svh flex-col justify-center overflow-hidden bg-ivory px-6 py-16 text-burgundy">
+      <h2 className="text-center text-display font-bold">How it works</h2>
 
-      <div className="col-span-12 hidden h-[28rem] items-end justify-center pb-16 md:col-span-6 md:flex">
-        <div className="relative h-40 w-64" style={{ transformStyle: "preserve-3d", transform: "rotateX(55deg) rotateZ(-35deg)" }}>
-          {steps.map((step, i) => (
-            <div
-              key={step.title}
-              className="layer absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-ivory bg-burgundy font-bold text-ivory shadow-xl"
-              style={{ transform: `translateZ(${i * 6}px)` }}
-            >
-              {step.title}
-            </div>
-          ))}
-        </div>
-      </div>
+      <ol className="relative mt-12 grid grid-cols-12 gap-4">
+        {steps.map((step, i) => (
+          <li
+            key={step.title}
+            className="card col-span-12 flex flex-col rounded-3xl border-2 border-burgundy bg-ivory p-5 shadow-2xl md:col-span-3"
+          >
+            <p className="text-sm font-bold">0{i + 1}</p>
+            <div className="flex h-52 items-center justify-center">{step.visual}</div>
+            <h3 className="font-bold">{step.title}</h3>
+            <p className="text-sm">{step.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
