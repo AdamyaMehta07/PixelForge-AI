@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, RoundedBox } from "@react-three/drei";
 
 const RED = "#790b13";
-const CREAM = "#fff0dc";
+const CREAM = "#efd9b4";
 
 const cards = [
   { position: [-1.9, 0.2, -0.8], rotation: [0, 0.4, 0.08], fade: 0.5 },
