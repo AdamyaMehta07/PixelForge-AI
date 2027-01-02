@@ -27,7 +27,7 @@ function validate(isRegister, _previous, formData) {
 }
 
 const field =
-  "w-full rounded-xl border-2 border-rosegold bg-transparent px-4 py-3 outline-none transition focus:border-royal focus:shadow-lg";
+  "w-full rounded-xl border-2 border-rosegold bg-transparent px-4 py-3 outline-none focus:border-royal focus:shadow-lg";
 
 export default function AuthForm({ mode }) {
   const isRegister = mode === "register";
